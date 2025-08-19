@@ -1,0 +1,35 @@
+import numpy as np
+import matplotlib.pyplot as plt
+
+# --- 1. Biểu đồ Hàm Lyapunov V(t,x-y) = 1/2(x-y)^2 ---
+# Tạo một dải giá trị cho (x-y)
+diff_xy = np.linspace(-3, 3, 400) # Biến đổi khoảng cách x-y từ -3 đến 3
+V_value = 0.5 * (diff_xy**2) # Hàm Lyapunov mới: 1/2 * (x-y)^2
+
+plt.figure(figsize=(8, 6)) # Kích thước biểu đồ
+plt.plot(diff_xy, V_value, label='$V(t,x-y) = \\frac{1}{2}(x-y)^2$', color='blue')
+plt.title('Biểu đồ Hàm Lyapunov $V(t,x-y)$')
+plt.xlabel('Hiệu khoảng cách $(x-y)$')
+plt.ylabel('$V(t,x-y)$')
+plt.grid(True) # Hiển thị lưới
+plt.axhline(0, color='black', linewidth=0.5) # Đường ngang tại y=0
+plt.axvline(0, color='black', linewidth=0.5) # Đường dọc tại x=0
+plt.legend()
+plt.tight_layout() # Tự động điều chỉnh bố cục để tránh chồng chéo
+plt.show()
+
+# --- 2. Biểu đồ Hàm Tốc độ Suy giảm c(t) ---
+# Tạo một dải giá trị cho thời gian t
+t_values = np.linspace(0, 10 * np.pi, 500) # Từ 0 đến 10*pi để thấy nhiều chu kỳ
+c_t_values = -2.01 * np.sin(t_values)**2 - 1.99 # Hàm c(t) không thay đổi
+
+plt.figure(figsize=(10, 6)) # Kích thước biểu đồ
+plt.plot(t_values, c_t_values, label='$c(t) = -2.01\\sin^2(t) - 1.99$', color='red')
+plt.title('Biểu đồ Hàm Tốc độ Suy giảm $c(t)$')
+plt.xlabel('Thời gian $t$')
+plt.ylabel('$c(t)$')
+plt.grid(True) # Hiển thị lưới
+plt.axhline(0, color='black', linewidth=0.5) # Đường ngang tại y=0
+plt.legend()
+plt.tight_layout() # Tự động điều chỉnh bố cục
+plt.show()
